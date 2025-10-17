@@ -1,0 +1,169 @@
+/* 🎨 ==================== DASAR & GLOBAL ==================== */
+body {
+    box-sizing: border-box;
+    background-color: #FFF5E6; /* warna dasar lembut (cream pastel) */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 🌟 Animasi muncul halus (fade-in) untuk elemen */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 💡 ==================== MODAL POPUP ==================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(75, 54, 33, 0.5); /* warna coklat transparan */
+    backdrop-filter: blur(4px); /* efek blur di belakang modal */
+}
+
+/* Saat modal aktif muncul di tengah layar */
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==================== SIDEBAR (untuk tampilan mobile) ==================== */
+.sidebar-active {
+    transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+}
+
+/* 🧁 ==================== CARD EFEK HOVER ==================== */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(75, 54, 33, 0.15);
+}
+
+/* 📋 ==================== EFEK TABEL ==================== */
+.table-row:hover {
+    background-color: #FFDAB9 !important; /* peach muda */
+    transform: scale(1.01);
+    transition: all 0.2s ease;
+}
+
+/* 🔘 ==================== TOMBOL UTAMA (Primary Button) ==================== */
+.btn-primary {
+    background: linear-gradient(135deg, #D2691E, #CD853F); /* gradasi coklat keemasan */
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #CD853F, #D2691E);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(210, 105, 30, 0.4);
+}
+
+/* 💬 ==================== TOOLTIP (keterangan saat hover) ==================== */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 120px;
+    background-color: #4B3621; /* coklat tua */
+    color: #FFF5E6; /* cream */
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -60px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 12px;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* 🚨 ==================== PENANDA STOK RENDAH ==================== */
+.badge-low-stock {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* 🖨️ ==================== MODE CETAK ==================== */
+.print-only {
+    display: none;
+}
+
+@media print {
+    .no-print { display: none !important; } /* sembunyikan elemen tertentu saat print */
+    .print-only { display: block !important; } /* tampilkan elemen khusus print */
+    body { background: white !important; }
+}
+
+/* 📊 ==================== CHART & STATISTIK ==================== */
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin: 20px 0;
+}
+
+/* 💎 ==================== KARTU STATISTIK (DASHBOARD) ==================== */
+.stats-card {
+    background: linear-gradient(135deg, #FFFFFF, #FFF5E6);
+    border: 2px solid #E0C097;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+    border-color: #D2691E;
+    box-shadow: 0 8px 25px rgba(210, 105, 30, 0.2);
+}
+
+/* 🍪 ==================== IKON BARANG / KUE / TOKO ==================== */
+.cookie-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #D2691E; /* coklat hangat */
+}
+
+/* 💻 ==================== KODE TAMPILAN (misal ID Barang, TRX) ==================== */
+.code-display {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #4B3621, #5D4037);
+    color: #FFF5E6;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
